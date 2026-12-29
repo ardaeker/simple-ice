@@ -143,7 +143,6 @@ extension Defaults {
         case showIceIcon = "ShowIceIcon"
         case iceIcon = "IceIcon"
         case customIceIconIsTemplate = "CustomIceIconIsTemplate"
-        case useIceBar = "UseIceBar"
         case showOnClick = "ShowOnClick"
         case showOnHover = "ShowOnHover"
         case showOnScroll = "ShowOnScroll"
@@ -170,11 +169,6 @@ extension Defaults {
         // MARK: Menu Bar Appearance Settings
 
         case menuBarAppearanceConfigurationV2 = "MenuBarAppearanceConfigurationV2"
-
-        // MARK: Ice Bar Settings
-
-        case iceBarLocation = "IceBarLocation"
-        case iceBarPinnedLocation = "IceBarPinnedLocation"
 
         // MARK: Migration
 

@@ -31,12 +31,8 @@ final class MenuBarManager: ObservableObject {
     /// The managed sections in the menu bar.
     private(set) var sections = [MenuBarSection]()
 
-    /// The panel that contains the Ice Bar interface.
-    let iceBarPanel: IceBarPanel
-
     /// Initializes a new menu bar manager instance.
     init(appState: AppState) {
-        self.iceBarPanel = IceBarPanel(appState: appState)
         self.appState = appState
     }
 
@@ -44,7 +40,6 @@ final class MenuBarManager: ObservableObject {
     func performSetup() {
         initializeSections()
         configureCancellables()
-        iceBarPanel.performSetup()
     }
 
     /// Performs the initial setup of the menu bar manager's sections.
@@ -301,19 +296,6 @@ final class MenuBarManager: ObservableObject {
 
 // MARK: MenuBarManager: BindingExposable
 extension MenuBarManager: BindingExposable { }
-
-// MARK: - MenuBarAverageColorInfo
-
-/// Information for the menu bar's average color.
-struct MenuBarAverageColorInfo: Hashable {
-    enum Source: Hashable {
-        case menuBarWindow
-        case desktopWallpaper
-    }
-
-    var color: CGColor
-    var source: Source
-}
 
 // MARK: - Logger
 private extension Logger {

@@ -36,9 +36,6 @@ final class AppState: ObservableObject {
     /// Manager for user notifications.
     private(set) lazy var userNotificationManager = UserNotificationManager(appState: self)
 
-    /// Global cache for menu bar item images.
-    private(set) lazy var imageCache = MenuBarItemImageCache(appState: self)
-
     /// Manager for menu bar item spacing.
     let spacingManager = MenuBarItemSpacingManager()
 
@@ -133,26 +130,6 @@ final class AppState: ObservableObject {
             Logger.appState.warning("No settings window!")
         }
 
-        Publishers.Merge(
-            navigationState.$isAppFrontmost,
-            navigationState.$isSettingsPresented
-        )
-        .debounce(for: 0.1, scheduler: DispatchQueue.main)
-        .sink { [weak self] shouldUpdate in
-            guard
-                let self,
-                shouldUpdate
-            else {
-                return
-            }
-            Task.detached {
-                if ScreenCapture.cachedCheckPermissions(reset: true) {
-                    await self.imageCache.updateCacheWithoutChecks(sections: MenuBarSection.Name.allCases)
-                }
-            }
-        }
-        .store(in: &c)
-
         menuBarManager.objectWillChange
             .sink { [weak self] in
                 self?.objectWillChange.send()
@@ -186,7 +163,6 @@ final class AppState: ObservableObject {
         eventManager.performSetup()
         settingsManager.performSetup()
         itemManager.performSetup()
-        imageCache.performSetup()
         updatesManager.performSetup()
         userNotificationManager.performSetup()
     }
