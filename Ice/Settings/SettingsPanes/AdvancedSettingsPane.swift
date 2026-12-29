@@ -40,7 +40,6 @@ struct AdvancedSettingsPane: View {
             }
             IceSection {
                 showOnHoverDelaySlider
-                tempShowIntervalSlider
             }
             IceSection("Permissions") {
                 allPermissions
@@ -112,26 +111,6 @@ struct AdvancedSettingsPane: View {
                 }
         }
         .annotation("The amount of time to wait before showing on hover")
-    }
-
-    @ViewBuilder
-    private var tempShowIntervalSlider: some View {
-        IceLabeledContent {
-            IceSlider(
-                formattedToSeconds(manager.tempShowInterval),
-                value: manager.bindings.tempShowInterval,
-                in: 0...30,
-                step: 1
-            )
-        } label: {
-            Text("Temporarily shown item delay")
-                .frame(minHeight: .compactSliderMinHeight)
-                .frame(minWidth: maxSliderLabelWidth, alignment: .leading)
-                .onFrameChange { frame in
-                    maxSliderLabelWidth = max(maxSliderLabelWidth, frame.width)
-                }
-        }
-        .annotation("The amount of time to wait before hiding temporarily shown menu bar items")
     }
 
     @ViewBuilder
