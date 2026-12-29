@@ -4,6 +4,16 @@ A simplified version of [Ice](https://github.com/jordanbaird/Ice), the macOS men
 
 It hides and shows menu bar items, and only needs the Accessibility permission. The app itself is still named Ice.
 
+## Installation
+
+```sh
+brew install --cask ardaeker/tap/simple-ice
+```
+
+The app is not notarized by Apple, so macOS blocks it the first time you open it. To allow it, go to System Settings > Privacy & Security and click Open Anyway.
+
+If you have the original Ice installed, uninstall it first.
+
 ## Usage
 
 - Click the Ice icon to show or hide the hidden items.
