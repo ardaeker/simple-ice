@@ -132,8 +132,7 @@ final class MenuBarItemImageCache: ObservableObject {
             frame = frame.union(itemFrame)
         }
 
-        if
-            let compositeImage = ScreenCapture.captureWindows(windowIDs, option: option),
+        if let compositeImage = ScreenCapture.captureWindows(windowIDs, option: option),
             CGFloat(compositeImage.width) == frame.width * backingScaleFactor
         {
             for windowID in windowIDs {
@@ -227,9 +226,8 @@ final class MenuBarItemImageCache: ObservableObject {
         }
 
         let isIceBarPresented = await appState.navigationState.isIceBarPresented
-        let isSearchPresented = await appState.navigationState.isSearchPresented
 
-        if !isIceBarPresented && !isSearchPresented {
+        if !isIceBarPresented {
             guard await appState.navigationState.isAppFrontmost else {
                 logSkippingCache(reason: "Ice Bar not visible, app not frontmost")
                 return
@@ -260,14 +258,12 @@ final class MenuBarItemImageCache: ObservableObject {
         }
 
         let isIceBarPresented = await appState.navigationState.isIceBarPresented
-        let isSearchPresented = await appState.navigationState.isSearchPresented
         let isSettingsPresented = await appState.navigationState.isSettingsPresented
 
         var sectionsNeedingDisplay = [MenuBarSection.Name]()
-        if isSettingsPresented || isSearchPresented {
+        if isSettingsPresented {
             sectionsNeedingDisplay = MenuBarSection.Name.allCases
-        } else if
-            isIceBarPresented,
+        } else if isIceBarPresented,
             let section = await appState.menuBarManager.iceBarPanel.currentSection
         {
             sectionsNeedingDisplay.append(section)
@@ -279,6 +275,6 @@ final class MenuBarItemImageCache: ObservableObject {
 
 // MARK: - Logger
 
-private extension Logger {
-    static let imageCache = Logger(category: "MenuBarItemImageCache")
+extension Logger {
+    fileprivate static let imageCache = Logger(category: "MenuBarItemImageCache")
 }
