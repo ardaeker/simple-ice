@@ -329,16 +329,6 @@ final class MenuBarManager: ObservableObject {
     func showRightClickMenu(at point: CGPoint) {
         let menu = NSMenu(title: "Ice")
 
-        let editItem = NSMenuItem(
-            title: "Edit Menu Bar Appearance…",
-            action: #selector(showAppearanceEditorPopover),
-            keyEquivalent: ""
-        )
-        editItem.target = self
-        menu.addItem(editItem)
-
-        menu.addItem(.separator())
-
         let settingsItem = NSMenuItem(
             title: "Ice Settings…",
             action: #selector(AppDelegate.openSettingsWindow),
@@ -378,17 +368,6 @@ final class MenuBarManager: ObservableObject {
         } else {
             hideApplicationMenus()
         }
-    }
-
-    /// Shows the appearance editor popover, centered under the menu bar.
-    @objc private func showAppearanceEditorPopover() {
-        guard let appState else {
-            Logger.menuBarManager.error("Error showing appearance editor popover: Missing app state")
-            return
-        }
-        let panel = MenuBarAppearanceEditorPanel(appState: appState)
-        panel.orderFrontRegardless()
-        panel.showAppearanceEditorPopover()
     }
 
     /// Returns the menu bar section with the given name.
