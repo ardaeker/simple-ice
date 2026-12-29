@@ -37,14 +37,6 @@ final class EventManager {
         return event
     }
 
-    /// Monitor for mouse up events.
-    private(set) lazy var mouseUpMonitor = UniversalEventMonitor(
-        mask: .leftMouseUp
-    ) { [weak self] event in
-        self?.handleLeftMouseUp()
-        return event
-    }
-
     /// Monitor for mouse dragged events.
     private(set) lazy var mouseDraggedMonitor = UniversalEventMonitor(
         mask: .leftMouseDragged
@@ -74,7 +66,6 @@ final class EventManager {
     /// All monitors maintained by the app.
     private lazy var allMonitors = [
         mouseDownMonitor,
-        mouseUpMonitor,
         mouseDraggedMonitor,
         mouseMovedMonitor,
         scrollWheelMonitor,
@@ -296,15 +287,6 @@ extension EventManager {
         }
     }
 
-    // MARK: Handle Left Mouse Up
-
-    private func handleLeftMouseUp() {
-        guard let appearanceManager = appState?.appearanceManager else {
-            return
-        }
-        appearanceManager.setIsDraggingMenuBarItem(false)
-    }
-
     // MARK: Handle Left Mouse Dragged
 
     private func handleLeftMouseDragged(with event: NSEvent) {
@@ -315,9 +297,6 @@ extension EventManager {
         else {
             return
         }
-
-        // Notify each overlay panel that a menu bar item is being dragged.
-        appState.appearanceManager.setIsDraggingMenuBarItem(true)
 
         // Don't continue if the setting to show the sections is disabled.
         guard appState.settingsManager.advancedSettingsManager.showAllSectionsOnUserDrag else {

@@ -6,7 +6,6 @@
 import AXSwift
 import Combine
 import Cocoa
-import ScreenCaptureKit
 
 // MARK: - Permission
 
@@ -130,28 +129,6 @@ final class AccessibilityPermission: Permission {
             },
             request: {
                 checkIsProcessTrusted(prompt: true)
-            }
-        )
-    }
-}
-
-// MARK: - ScreenRecordingPermission
-
-final class ScreenRecordingPermission: Permission {
-    init() {
-        super.init(
-            title: "Screen Recording",
-            details: [
-                "Edit the menu bar's appearance.",
-                "Display images of individual menu bar items.",
-            ],
-            isRequired: false,
-            settingsURL: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"),
-            check: {
-                ScreenCapture.checkPermissions()
-            },
-            request: {
-                ScreenCapture.requestPermissions()
             }
         )
     }
