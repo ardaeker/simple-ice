@@ -22,7 +22,6 @@ struct HotkeysSettingsPane: View {
                 hotkeyRecorder(forAction: .searchMenuBarItems)
             }
             IceSection("Other") {
-                hotkeyRecorder(forAction: .enableIceBar)
                 hotkeyRecorder(forAction: .showSectionDividers)
                 hotkeyRecorder(forAction: .toggleApplicationMenus)
             }
@@ -40,8 +39,6 @@ struct HotkeysSettingsPane: View {
                     Text("Toggle the always-hidden section")
                 case .searchMenuBarItems:
                     Text("Search menu bar items")
-                case .enableIceBar:
-                    Text("Enable the Ice Bar")
                 case .showSectionDividers:
                     Text("Show section dividers")
                 case .toggleApplicationMenus:
