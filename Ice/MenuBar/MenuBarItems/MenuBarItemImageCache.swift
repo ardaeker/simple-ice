@@ -238,10 +238,6 @@ final class MenuBarItemImageCache: ObservableObject {
                 logSkippingCache(reason: "Ice Bar not visible, Settings not visible")
                 return
             }
-            guard case .menuBarLayout = await appState.navigationState.settingsNavigationIdentifier else {
-                logSkippingCache(reason: "Ice Bar not visible, Settings visible but not on Menu Bar Layout")
-                return
-            }
         }
 
         guard await !appState.itemManager.isMovingItem else {
