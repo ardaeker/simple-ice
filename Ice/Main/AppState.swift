@@ -27,12 +27,6 @@ final class AppState: ObservableObject {
     /// Manager for the app's settings.
     private(set) lazy var settingsManager = SettingsManager(appState: self)
 
-    /// Manager for app updates.
-    private(set) lazy var updatesManager = UpdatesManager(appState: self)
-
-    /// Manager for user notifications.
-    private(set) lazy var userNotificationManager = UserNotificationManager(appState: self)
-
     /// Manager for menu bar item spacing.
     let spacingManager = MenuBarItemSpacingManager()
 
@@ -142,11 +136,6 @@ final class AppState: ObservableObject {
                 self?.objectWillChange.send()
             }
             .store(in: &c)
-        updatesManager.objectWillChange
-            .sink { [weak self] in
-                self?.objectWillChange.send()
-            }
-            .store(in: &c)
 
         cancellables = c
     }
@@ -159,8 +148,6 @@ final class AppState: ObservableObject {
         eventManager.performSetup()
         settingsManager.performSetup()
         itemManager.performSetup()
-        updatesManager.performSetup()
-        userNotificationManager.performSetup()
     }
 
     /// Assigns the app delegate to the app state.
