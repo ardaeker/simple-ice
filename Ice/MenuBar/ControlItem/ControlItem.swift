@@ -264,23 +264,6 @@ final class ControlItem {
                 }
                 .store(in: &c)
 
-            appState.settingsManager.generalSettingsManager.$useIceBar
-                .receive(on: DispatchQueue.main)
-                .sink { [weak self] useIceBar in
-                    guard
-                        let self,
-                        let button = statusItem.button
-                    else {
-                        return
-                    }
-                    if useIceBar {
-                        button.sendAction(on: [.leftMouseDown, .rightMouseUp])
-                    } else {
-                        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-                    }
-                }
-                .store(in: &c)
-
             appState.settingsManager.advancedSettingsManager.$showSectionDividers
                 .receive(on: DispatchQueue.main)
                 .sink { [weak self] shouldShow in
@@ -327,6 +310,7 @@ final class ControlItem {
         }
         button.target = self
         button.action = #selector(performAction)
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
     }
 
     /// Updates the appearance of the status item using the given hiding state.
