@@ -10,9 +10,6 @@ import SwiftUI
 /// Manager for the state of the menu bar.
 @MainActor
 final class MenuBarManager: ObservableObject {
-    /// Information for the menu bar's average color.
-    @Published private(set) var averageColorInfo: MenuBarAverageColorInfo?
-
     /// A Boolean value that indicates whether the menu bar is either always hidden
     /// by the system, or automatically hidden and shown by the system based on the
     /// location of the mouse.
@@ -36,12 +33,6 @@ final class MenuBarManager: ObservableObject {
 
     /// The panel that contains the Ice Bar interface.
     let iceBarPanel: IceBarPanel
-
-    /// A Boolean value that indicates whether the manager can update its stored
-    /// information for the menu bar's average color.
-    private var canUpdateAverageColorInfo: Bool {
-        appState?.settingsWindow?.isVisible == true
-    }
 
     /// Initializes a new menu bar manager instance.
     init(appState: AppState) {
@@ -203,56 +194,6 @@ final class MenuBarManager: ObservableObject {
             .store(in: &c)
 
         cancellables = c
-    }
-
-    /// Updates the ``averageColorInfo`` property with the current average color
-    /// of the menu bar.
-    func updateAverageColorInfo() {
-        guard
-            canUpdateAverageColorInfo,
-            let screen = appState?.settingsWindow?.screen
-        else {
-            return
-        }
-
-        let image: CGImage?
-        let source: MenuBarAverageColorInfo.Source
-
-        let windows = WindowInfo.getOnScreenWindows(excludeDesktopWindows: false)
-        let displayID = screen.displayID
-
-        if let window = WindowInfo.getMenuBarWindow(from: windows, for: displayID) {
-            var bounds = window.frame
-            bounds.size.height = 1
-            bounds.origin.x = bounds.maxX - (bounds.width / 4)
-            bounds.size.width /= 4
-
-            image = ScreenCapture.captureWindow(window.windowID, screenBounds: bounds, option: .nominalResolution)
-            source = .menuBarWindow
-        } else if let window = WindowInfo.getWallpaperWindow(from: windows, for: displayID) {
-            var bounds = window.frame
-            bounds.size.height = 1
-            bounds.origin.x = bounds.midX
-            bounds.size.width /= 2
-
-            image = ScreenCapture.captureWindow(window.windowID, screenBounds: bounds, option: .nominalResolution)
-            source = .desktopWallpaper
-        } else {
-            return
-        }
-
-        guard
-            let image,
-            let color = image.averageColor(makeOpaque: true)
-        else {
-            return
-        }
-
-        let info = MenuBarAverageColorInfo(color: color, source: source)
-
-        if averageColorInfo != info {
-            averageColorInfo = info
-        }
     }
 
     /// Returns a Boolean value that indicates whether the given display

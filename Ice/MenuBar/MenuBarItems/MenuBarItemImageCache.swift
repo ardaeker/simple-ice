@@ -51,11 +51,8 @@ final class MenuBarItemImageCache: ObservableObject {
                 )
                 .mapToVoid(),
 
-                // Update when the average menu bar color or cached items change.
-                Publishers.Merge(
-                    appState.menuBarManager.$averageColorInfo.removeDuplicates().mapToVoid(),
-                    appState.itemManager.$itemCache.removeDuplicates().mapToVoid()
-                )
+                // Update when the cached items change.
+                appState.itemManager.$itemCache.removeDuplicates().mapToVoid()
             )
             .throttle(for: 0.5, scheduler: DispatchQueue.main, latest: false)
             .sink { [weak self] in
